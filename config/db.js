@@ -9,7 +9,14 @@ const db = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+    // las fechas se manejan en hora de El Salvador
+    timezone: '-06:00'
+});
+
+// cada conexion nueva usa la hora de El Salvador
+db.on('connection', (conexion) => {
+    conexion.query("SET time_zone = '-06:00'");
 });
 
 // prueba de conexion al iniciar

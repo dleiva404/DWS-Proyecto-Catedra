@@ -208,7 +208,7 @@ async function cargarSolicitudes() {
                 <tr>
                     <td>${s.id_solicitud}</td>
                     <td>${tipo}</td>
-                    <td>${formatearFecha(s.fecha_solicitud)}</td>
+                    <td>${new Date(s.fecha_solicitud).toLocaleString('es-SV')}</td>
                     <td>${formatearFecha(s.fecha_inicio)}</td>
                     <td>${formatearFecha(s.fecha_fin)}</td>
                     <td>${s.motivo ? escaparHTML(s.motivo) : '-'}</td>

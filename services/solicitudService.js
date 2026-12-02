@@ -164,7 +164,7 @@ const SolicitudService = {
             return callback({ status: 400, mensaje: 'La fecha de fin no puede ser anterior a la fecha de inicio' });
 
         // no se permiten vacaciones en fechas pasadas
-        const hoy = new Date().toLocaleDateString('en-CA');
+        const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/El_Salvador' });
         if (String(fecha_inicio).slice(0, 10) < hoy)
             return callback({ status: 400, mensaje: 'La fecha de inicio no puede ser anterior a hoy' });
 
@@ -302,6 +302,11 @@ const SolicitudService = {
 
             if (fecha_inicio && fecha_fin && new Date(fecha_fin) < new Date(fecha_inicio))
                 return callback({ status: 400, mensaje: 'La fecha de fin no puede ser anterior a la fecha de inicio' });
+
+            // no se permiten permisos en fechas pasadas
+            const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/El_Salvador' });
+            if (String(fecha_inicio).slice(0, 10) < hoy)
+                return callback({ status: 400, mensaje: 'La fecha de inicio no puede ser anterior a hoy' });
 
             Solicitud.crear({
                 id_empleado,
