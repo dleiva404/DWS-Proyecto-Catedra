@@ -7,6 +7,10 @@ Aplicación web desarrollada para la gestión de empleados, usuarios y solicitud
 
 El sistema centraliza los procesos de solicitud y aprobación de vacaciones y permisos, incorpora controles de acceso basados en roles y permite consultar información administrativa mediante reportes.
 
+## Aplicación en línea
+
+https://dws-proyecto-catedra-production.up.railway.app/login/index.html
+
 ## Tecnologías
 
 | Componente | Tecnología |
